@@ -1,0 +1,104 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'Songti SC'; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'Songti SC'; -webkit-text-stroke: #000000; min-height: 17.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;body class="flex items-center justify-center p-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="glass max-w-md w-full rounded-3xl shadow-2xl p-8 text-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="statusIconContainer" class="mb-6 inline-block p-4 bg-gray-100 rounded-full transition-colors duration-500"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;svg id="statusIcon" class="w-12 h-12 text-gray-400 transition-colors duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"&gt;&lt;/path&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/svg&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h1 class="text-2xl font-bold text-gray-800 mb-2"&gt;云加速控制台&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p class="text-gray-600 mb-8"&gt;状态：&lt;span id="statusText" class="font-bold text-gray-400"&gt;未连接&lt;/span&gt;&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button id="toggleBtn" onclick="handleToggle()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-2xl shadow-lg transform active:scale-95 transition duration-200"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>开启加速服务</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="result" class="hidden p-4 bg-gray-50 rounded-lg text-sm text-gray-500 font-mono animate-pulse"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>正在建立加密隧道...</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="grid grid-cols-2 gap-4 mt-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="p-4 border border-gray-100 rounded-2xl"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;p class="text-xs text-gray-400 uppercase"&gt;当前延迟&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;p id="pingVal" class="text-xl font-bold text-gray-700"&gt;-- ms&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="p-4 border border-gray-100 rounded-2xl"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;p class="text-xs text-gray-400 uppercase"&gt;安全等级&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;p class="text-xl font-bold text-green-500"&gt;最高&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let isConnected = false; // 初始状态：未连接</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function handleToggle() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const btn = document.getElementById('toggleBtn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const statusText = document.getElementById('statusText');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const statusIcon = document.getElementById('statusIcon');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const iconContainer = document.getElementById('statusIconContainer');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const result = document.getElementById('result');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const pingVal = document.getElementById('pingVal');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!isConnected) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// 执行“连接”逻辑</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>btn.innerText = "正在连接...";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>btn.disabled = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>result.classList.remove('hidden');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// 模拟网络连接延迟</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>isConnected = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>btn.disabled = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>btn.innerText = "断开加速连接";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>btn.classList.replace('bg-blue-600', 'bg-red-500');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>btn.classList.replace('hover:bg-blue-700', 'hover:bg-red-600');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>statusText.innerText = "已连接 (全球节点)";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>statusText.classList.replace('text-gray-400', 'text-green-500');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>statusIcon.classList.replace('text-gray-400', 'text-green-500');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>iconContainer.classList.replace('bg-gray-100', 'bg-green-100');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>result.innerText = "加密连接建立成功，已接入边缘网络。";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>pingVal.innerText = Math.floor(Math.random() * 40 + 10) + " ms";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}, 1200);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// 执行“断开”逻辑</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>isConnected = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>btn.innerText = "开启加速服务";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>btn.classList.replace('bg-red-500', 'bg-blue-600');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>btn.classList.replace('hover:bg-red-600', 'hover:bg-blue-700');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>statusText.innerText = "未连接";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>statusText.classList.replace('text-green-500', 'text-gray-400');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>statusIcon.classList.replace('text-green-500', 'text-gray-400');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>iconContainer.classList.replace('bg-green-100', 'bg-gray-100');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>result.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>pingVal.innerText = "-- ms";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+</body>
+</html>
